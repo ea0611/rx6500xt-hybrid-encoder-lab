@@ -1,0 +1,151 @@
+{
+  "output_dir": "D:\\yuya\\ssd\\ucrt64\\rx6500xt-multi-angle-lab\\performance_lab\\h264_goal8\\formal_h264_720p_20261202_142901",
+  "gpu_crf": 21.359,
+  "abba": {
+    "cpu_times": [
+      1.2402,
+      1.327,
+      1.3139,
+      1.3347,
+      1.4334,
+      1.3313
+    ],
+    "gpu_times": [
+      0.9147,
+      0.9342,
+      0.9268,
+      0.9589,
+      1.0548,
+      1.0016
+    ],
+    "cpu_median_s": 1.3292,
+    "gpu_median_s": 0.9465,
+    "speedup_median": 1.4042,
+    "speedup_conservative": 1.1757,
+    "speedup_peak": 1.453,
+    "cpu_sha_unique": 1,
+    "gpu_sha_unique": 1,
+    "gpu_sha256": "97ac7d8063a2ea4dddc52ffb1858de920c5f2de4875f9d5cbb560ca2a41e33fb",
+    "rate_ratio_pct": 99.7077,
+    "cpu_bytes": 830445,
+    "gpu_bytes": 828018,
+    "ffmpeg_xerror_ok": true,
+    "delta_y": -0.0173,
+    "delta_u": -0.458,
+    "delta_v": -0.5063,
+    "delta_min_y": 0.43,
+    "delta_ssim": 0.000277,
+    "delta_vmaf": -0.611
+  },
+  "cold": {
+    "times": [
+      1.5449,
+      1.4987,
+      1.4903
+    ],
+    "median_s": 1.4987,
+    "speedup_median": 0.8869,
+    "sha_matches_warm": true
+  },
+  "rd6": {
+    "points": [
+      {
+        "crf": 17,
+        "speedup": 1.4778,
+        "rate_pct": 100.253,
+        "delta_y": -0.0708,
+        "delta_ssim": 0.00022,
+        "cpu_s": 1.9398,
+        "gpu_s": 1.3126
+      },
+      {
+        "crf": 20,
+        "speedup": 1.4186,
+        "rate_pct": 99.774,
+        "delta_y": -0.0851,
+        "delta_ssim": 0.000317,
+        "cpu_s": 1.6201,
+        "gpu_s": 1.1421
+      },
+      {
+        "crf": 23,
+        "speedup": 1.3747,
+        "rate_pct": 99.901,
+        "delta_y": -0.0115,
+        "delta_ssim": 0.000289,
+        "cpu_s": 1.3483,
+        "gpu_s": 0.9808
+      },
+      {
+        "crf": 26,
+        "speedup": 1.327,
+        "rate_pct": 99.59,
+        "delta_y": 0.0831,
+        "delta_ssim": 0.000685,
+        "cpu_s": 1.1974,
+        "gpu_s": 0.9024
+      },
+      {
+        "crf": 29,
+        "speedup": 1.2389,
+        "rate_pct": 99.993,
+        "delta_y": 0.0678,
+        "delta_ssim": 0.001035,
+        "cpu_s": 1.0803,
+        "gpu_s": 0.872
+      },
+      {
+        "crf": 32,
+        "speedup": 1.1673,
+        "rate_pct": 100.341,
+        "delta_y": 0.1011,
+        "delta_ssim": 0.001535,
+        "cpu_s": 1.0019,
+        "gpu_s": 0.8583
+      }
+    ],
+    "bd_rate": {
+      "y_psnr": {
+        "rate_pct": -0.1497,
+        "overlap": [
+          37.6476,
+          45.3543
+        ],
+        "points": 6
+      },
+      "u_psnr": {
+        "rate_pct": 20.0415,
+        "overlap": [
+          44.8571,
+          49.0054
+        ],
+        "points": 6
+      },
+      "v_psnr": {
+        "rate_pct": 20.9071,
+        "overlap": [
+          45.0025,
+          49.8346
+        ],
+        "points": 6
+      },
+      "ssim": {
+        "rate_pct": -5.0394,
+        "overlap": [
+          14.6548,
+          19.6863
+        ],
+        "points": 6
+      },
+      "vmaf": {
+        "rate_pct": 8.8563,
+        "overlap": [
+          79.6687,
+          95.186
+        ],
+        "points": 6
+      }
+    },
+    "avg_speedup": 1.3341
+  }
+}

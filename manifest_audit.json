@@ -1,0 +1,452 @@
+[
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "x264.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_daemon.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "cooperative_intra8.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_b_h264.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_b_h264.h",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_daemon.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_ipc.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_ipc_client.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "main_batch_collector.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "intra8_cabac.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "mixed_intra_header.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "motion_grid.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "encoder.c",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_46x_20261202\\SHA256_MANIFEST.json",
+    "file": "formal_summary.json",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "x264.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_daemon.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "cooperative_intra8.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_b_h264.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_b_h264.h",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_daemon.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_ipc.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_ipc_client.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "main_batch_collector.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "intra8_cabac.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "mixed_intra_header.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "motion_grid.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "encoder.c",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_10_57x_20261202\\SHA256_MANIFEST.json",
+    "file": "formal_summary.json",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "x264.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_daemon.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "cooperative_intra8.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_b_h264.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_b_h264.h",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_daemon.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_ipc.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "rx_gpu_ipc_client.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "main_batch_collector.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "intra8_cabac.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "mixed_intra_header.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "motion_grid.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "encoder.c",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\h264_goal8\\frozen_h264_dpb_9_04x_20261202\\SHA256_MANIFEST.json",
+    "file": "formal_summary.json",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_6_15x_20261201\\MANIFEST.sha256.json",
+    "file": "x265.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_6_15x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_hevc_daemon.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_6_15x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_hevc_b_only.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_6_15x_20261201\\MANIFEST.sha256.json",
+    "file": "hevc_tables_gen.h",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_6_15x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_gpu_b_hevc.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_6_15x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_gpu_b_hevc.h",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_6_15x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_hevc_ipc_client.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_6_15x_20261201\\MANIFEST.sha256.json",
+    "file": "frameencoder.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_6_15x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_hevc_import_result.h",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_6_15x_20261201\\MANIFEST.sha256.json",
+    "file": "summary.json",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_8_41x_20261201\\MANIFEST.sha256.json",
+    "file": "x265.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_8_41x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_hevc_daemon.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_8_41x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_hevc_b_only.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_8_41x_20261201\\MANIFEST.sha256.json",
+    "file": "hevc_tables_gen.h",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_8_41x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_gpu_b_hevc.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_8_41x_20261201\\MANIFEST.sha256.json",
+    "file": "frameencoder.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_8_41x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_hevc_import_result.h",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_8_41x_20261201\\MANIFEST.sha256.json",
+    "file": "summary.json",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_2_39x_20261201\\MANIFEST.sha256.json",
+    "file": "x264.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_2_39x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_gpu_daemon.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_2_39x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_gpu_b_h264.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_2_39x_20261201\\MANIFEST.sha256.json",
+    "file": "cooperative_intra8.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_2_39x_20261201\\MANIFEST.sha256.json",
+    "file": "inter_reconstruction_cache.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_2_39x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_h264_b_only.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_2_39x_20261201\\MANIFEST.sha256.json",
+    "file": "summary.json",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_pb_pldi_20261201\\MANIFEST.sha256.json",
+    "file": "x264.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_pb_pldi_20261201\\MANIFEST.sha256.json",
+    "file": "rx_gpu_daemon.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_pb_pldi_20261201\\MANIFEST.sha256.json",
+    "file": "encoder.c",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_pb_pldi_20261201\\MANIFEST.sha256.json",
+    "file": "rx_gpu_b_h264.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_pb_pldi_20261201\\MANIFEST.sha256.json",
+    "file": "main_batch_collector.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_pb_pldi_20261201\\MANIFEST.sha256.json",
+    "file": "mixed_intra_header.hpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_pb_pldi_20261201\\MANIFEST.sha256.json",
+    "file": "rx_h264_b_only.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_pb_pldi_20261201\\MANIFEST.sha256.json",
+    "file": "cooperative_intra8.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_pb_pldi_20261201\\MANIFEST.sha256.json",
+    "file": "intra8_helpers.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_pb_pldi_20261201\\MANIFEST.sha256.json",
+    "file": "mixed_inter_reconstruction.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h264_pb_pldi_20261201\\MANIFEST.sha256.json",
+    "file": "inter_reconstruction_cache.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h265_9_43x_20261201\\MANIFEST.sha256.json",
+    "file": "x265.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h265_9_43x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_hevc_daemon.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h265_9_43x_20261201\\MANIFEST.sha256.json",
+    "file": "frameencoder.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_h265_9_43x_20261201\\MANIFEST.sha256.json",
+    "file": "summary.json",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_v4_9x_20261201\\MANIFEST.sha256.json",
+    "file": "x265.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_v4_9x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_hevc_daemon.exe",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_v4_9x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_hevc_b_only.cl",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_v4_9x_20261201\\MANIFEST.sha256.json",
+    "file": "hevc_tables_gen.h",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_v4_9x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_gpu_b_hevc.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_v4_9x_20261201\\MANIFEST.sha256.json",
+    "file": "frameencoder.cpp",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_v4_9x_20261201\\MANIFEST.sha256.json",
+    "file": "rx_hevc_import_result.h",
+    "match": true
+  },
+  {
+    "manifest": "performance_lab\\goal4\\frozen_v4_9x_20261201\\MANIFEST.sha256.json",
+    "file": "summary.json",
+    "match": true
+  }
+]

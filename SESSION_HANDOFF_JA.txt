@@ -1,0 +1,112 @@
+新ロードマップに従い、まずは 8.49x 1080p ビルド（b3_la8）の詳細カーネルプロファイルと NO_CABAC Oracle を計測し、次のクリティカルパスを定量特定中です。
+
+1080p の Oracle 分析で CPU CABAC はすでに GPU 裏へ完全隠蔽済み（NO_CABAC 差 6.1 ms） かつ GPU 律速の 44.4% が k_mixed_intra8_rowwave（498 ms）であることを特定しました。同時に 720p P=1 + REFB=1 の画質低下原因が k_me_b_frame_wg32 の cz == 0 空間 B_SKIP 過大ペナルティ（+14λ）と P-frame Zero-MV 早期終了欠落 であることを突き止め、RX_H264_ZERO_SKIP=1 を実装してビルド中です。
+
+RX_H264_ZERO_SKIP=1（P/B 両対応の Zero-MV Pre-ME 早期終了＋空間 B_SKIP レート補正）のビルドが完了し、720p（vidyo1_720p_300）の P=1+REFB=1 および P=0 0-wavefront 経路での速度・画質を計測中です。
+
+s_sleep(1) ＋不要 k_downscale2x_ref スキップの効果と、k_mixed_intra8_rowwave の正確な private_bytes / local_bytes を計測中です。
+
+s_sleep(1)＋k_downscale2x_ref スキップで 1.2941s（中央値 1.2974s / 8.764x） に短縮されました。続けて k_mixed_intra8_rowwave 内の重複 rx_intra8_pixel_local 呼び出し（8回/MB）を p_a / p_b レジスタ再利用で撤廃し、スピル（128 B）と ev3 時間の変化および SHA-256 ビット完全一致を検証中です。
+
+p_a/p_b レジスタ再利用で 1.2539s（9.068x / 199.5fps, 100% SHA-256 ビット完全一致, private_bytes: 128B → 96B） を達成しました！続いて Chroma 予測値のパック再利用（best_cpred 1レジスタ化による重複 rx_chroma8_pixel_local 撤廃）と pa_pb パック化の計測を実行中です。
+
+Chroma 予測再利用は min = 1.2519s (9.07x)・100% SHA-256 ビット一致を確認しました。続いて RX_H264_ME_FAST=1（ME 高速化）と RX_H264_COMPACT_READBACK=0（VRAM-to-VRAM 2.7GB コピー削減）の速度・画質スイープを実行中です。
+
+非同期 CL_FALSE 化＋k_dct_quant_b_only / k_build_hpel / k_dpb_pad_* の reqd_work_group_size 付与の速度効果とビット一致を計測中です。
+
+速報：CL_FALSE 非同期化＋reqd_work_group_size 付与により、100% SHA-256 ビット完全一致（aab689b0f11d5ddc）のまま 1.1812s（最速 1.1680s / 9.626x / 214 fps）まで一気に短縮しました！ 10x 突破（<= 1.137s）まであと 31〜44 ms です。現在、RX_H264_PLDI_SMART=1 単体の速度・画質効果を検証中です。
+
+rx_coop_forward8 / rx_coop_inverse8_prebiased の LDS 多重読み出しをレジスタキャッシュ化（IDCT8: 28→8 回、DCT8: 16→8 回）し、k_h264_deblock_rowwave へ s_sleep(1) を挿入して速度・スピル・SHA-256 一致を検証中です。
+
+k_me_b_frame_wg32 で s_lds 上の 16×16 DC Intra SATD 上界を用いて確定 Intra MB を判定し、k_dct_quant_b_only（72 ms）と k_inter_cache（64 ms）を丸ごとスキップする RX_H264_SKIP_INTRA_INTER（既定 0）を実装・ビルドしました。現在、閾値 0 / 75 / 85 / 95 / 105 の速度・品質スイープを実行中です。
+
+RX_H264_SKIP_INTRA_INTER=115 により、GPU dispatch_wall_ms が 1,047.5 ms → 964.8 ms（-82.7 ms、1秒の壁を突破！）、dct が 0.29 → 0.11 ms/f、ev0(cache) が 0.254 → 0.099 ms/f へ大幅短縮されることを確認しました。現在、SKIP=0/105/115/125 の熱条件公平な Warm Daemon 速度と画質を比較中です。
+
+SKIP_INTRA_INTER=115 で GPU が 1 秒を切ったことで CPU 側と完全拮抗する領域に入ったため、SKIP=0/115 × CABAC_THREADS=6/8/12（同レート合わせ）のスイープを実行中です。
+
+CPU CABAC 内の MotionGrid::begin_row が毎フレーム 5.22 MB（合計 1.30 GB）の不要な std::fill を行っていたボトルネックを発見・撤廃し、リビルド中です。
+
+MotionGrid::begin_row の std::fill 撤廃後の速度・cab_cpu・SHA-256 ビット完全一致を検証中です。
+
+SKIP_INTRA_INTER=115 のバッチ分断（batch1=7）を解消するため、RX_NATIVE_BATCH_WAIT_US=1500 / 2500 の効果を検証中です。
+
+MotionGrid 5.22MB/f の不要 std::fill 撤廃・CL_FALSE 非同期化・pa_pb/best_cpred レジスタ再利用・s_sleep(1)・reqd_work_group_size を統合した 100% SHA-256 ビット完全一致版（aab689b0f11d5ddc）が 最速 1.1585s（215.8 fps / 11.614s 比 10.03x） に到達したため、Wave 7 として正式 3ペア Warm ABBA + Cold Start + VMAF + 6点 BD-rate 検証（run_formal_h264_1080p_abba_rd6.py）を実行中です。
+
+PGO プロファイル収集用の学習エンコードとクリーンシャットダウンを実行中です。
+
+Wave 8 の実装（k_mixed_intra8_rowwave のバリア・アトミック削減、I/IDR フレームの GPU オフロード＋VRAM DPB 完結、rx_gpu_daemon.exe の最新 PGO+LTO ビルド）と I/P 全参照フレームの 0-pixel diff 検証を完了し、現在 1080p の正式 3-pair ABBA＋Cold Start＋VMAF＋6点 BD-rate 検証（run_formal_h264_1080p_abba_rd6.py）を実行中です。完了次第、結果を確認して次フェーズへ進みます。
+
+Wave 8（H.264 1080p 正式 3-pair Warm ABBA 9.04x / 200.6 fps・全 250f I/P/B 100% GPU 符号化＋VRAM DPB 完結） を正式確定し、凍結・レポート更新まで完了しました。
+
+Wave 8 正式確定結果（formal_summary.json）
+正式 Warm ABBA（CRF 23 一致）: CPU 中央値 11.2638s vs GPU 中央値 1.2465s（200.6 fps） → 9.0366x（保守 8.9310x / ピーク 9.0947x）
+Cold Start（3回中央値）: 1.8488s（min 1.8184s / 6.092x、Warm 6/6 + Cold 3/3 同一 SHA-256 7e2c694150007cd9）
+画質・規格準拠: 実容量 99.712%、Y-PSNR -0.0045 dB、SSIM +0.000295（CPU 超過）、U/V +0.208 / +0.344 dB（CPU 超過）、min-Y +0.220 dB（CPU 超過）、ffmpeg -v error -xerror = 0、全 I/IDR・P 参照フレーム 0-pixel diff
+6点 BD-rate（CRF 17..32）: Y +0.9397% / SSIM +0.1708% / U -5.595% / V -9.585%（全指標合格、6点平均 8.526x）
+凍結先: frozen_h264_dpb_9_04x_20261202 / レポート更新済み: RX6500XT_進捗レポート_2026-11-30.md
+
+現在、次のターゲットである H.264 720p（vidyo1_720p_300）の GPU P/I フレーム＋DIRECT_EXACT=2 統合検証（B フレームの +58% 容量肥大を解消し、高速化と画質を両立させる検証）を実行中です。完了次第、結果を確認して最適化を進めます。
+
+Wave 9（RX_H264_ZCOPY_INTER=1 による k_mixed_intra8_rowwave 内の 2.35 GB Inter 係数コピー撤廃＋RX_H264_ZERO_D2H_COPY=1 による CPU 側 1.12 GB memcpy 撤廃＋k_h264_deblock_rowwave の不要バリア半減・above_done キャッシュ）で、100% SHA-256 ビット完全一致（7e2c694150007cd9）のまま 1.1241s（222.4 fps / 10.02x vs 11.26s） を単発確認しました。現在 Wave 9 の x264.exe および最新 PGO+LTO rx_gpu_daemon.exe をビルド中で、完了次第そのまま正式 3-pair ABBA＋6点 BD-rate 検証へ進みます。
+
+Wave 9 ビルド（sha=7e2c694150007cd9 100% ビット完全一致・PGO+LTO 警告ゼロ）が完了し、現在 Wave 9 正式 3-pair Interleaved Warm ABBA＋Cold Start＋VMAF＋6点 BD-rate 検証 を実行中です。完了次第、結果を確認して凍結・レポート更新および次フェーズへ進みます。
+
+Wave 9 正式 3-pair ABBA が完了し、Warm ABBA 9.07x（ピーク 9.33x / 1.2218s）・Cold Start 1.807s（6.31x）・6点平均 8.66x（CRF 17: 9.28x, CRF 20: 9.34x, CRF 23: 9.31x、100% ビット完全一致）へ記録を更新しました。
+
+続いて PL1 熱定常での CPU Lookahead 律速を削って 正式 ABBA 10.0x+ を突破するため、現在 --rc-lookahead 4 / 6 の速度・6点 BD-rate 検証を実行中です（初回点 CRF 17 で 1.129s / 11.55x かつ画質・レートともに改善）。完了次第、結果を確認して正式 ABBA を実施します。
+
+--rc-lookahead 4 の 6点 RD 検証で、全 4 指標の 6点 BD-rate が CPU x264 medium を超過（Y -0.450% / SSIM -1.406% / U -7.154% / V -10.172%） しつつ、CRF 23 1.117s（10.41x）・6点平均 10.01x を確認しました。
+
+現在、Wave 10（10x+ 正式突破＋全指標 CPU 超過 BD-rate）の正式 3-pair Interleaved Warm ABBA＋Cold Start＋VMAF＋6点 BD-rate 検証 を実行中です。完了次第、凍結・レポート更新を実施します。
+
+Wave 11（RX_H264_SKIP_INTRA_INTER=105＋RX_H264_ME_FAST=1）で、CRF 23 一致（容量比 100.05%、Y +0.0575 dB・SSIM +0.000978・min-Y +0.360 dB すべて CPU 超過）のまま 1秒の壁を突破（med 1.0085s / min 0.9971s・250.7 fps・11.32x） しました。
+
+現在、Wave 11 正式 3-pair Interleaved Warm ABBA＋Cold Start＋VMAF＋6点 BD-rate 検証 を実行中です。完了次第、凍結・レポート更新を行い、続けて 720p の高速化へ進みます。
+
+Wave 11（H.264 1080p 正式 3-pair Warm ABBA 10.57x / 231.5 fps・保守 10.30x・6点平均 10.08x・Cold Start 6.93x・6点 BD-rate Y -0.492% / SSIM -1.743% 全 4 指標 CPU 超過） を正式確定し、frozen_h264_dpb_10_57x_20261202 に凍結・RX6500XT_進捗レポート_2026-11-30.md を更新しました。
+
+続いて H.264 720p（vidyo1_720p_300）の高速化・画質両立検証（INTER_FAST＋ZERO_SKIP＋bframes=7 および P=1 + DIRECT_EXACT=2 診断）を実行中です。完了次第、結果を確認して次手を進めます。
+
+H.264 720p（vidyo1_720p_300）に Wave 9〜11 のバッチ最適化群（ME_FAST＋ZERO_SKIP＋DIRECT_DMA＋ZERO_D2H_COPY＋UNLOCKED_PIPE＋PGO+LTO）および --subme 5 --ref 2 --rc-lookahead 16 を適用したところ、実行時間が従来の 1.2985s から ~0.91s（328 fps） へ約 30% 短縮されました。現在、正式 3-pair Warm ABBA＋Cold Start＋VMAF＋6点 BD-rate 検証を実行中です。完了次第、結果を確認して更新します。
+
+H.264 720p（vidyo1_720p_300）正式 3-pair Warm ABBA＋6点 BD-rate が完了し、1.404x（0.9465s / 317.0 fps、従来 1.22x から -352 ms 短縮）、かつ 6点 BD-rate で Y -0.150%・SSIM -5.039% と両指標で CPU を超過（全 1,800f xerror=0、Warm/Cold 同一 SHA-256 97ac7d8063a2ea4d）しました。レポート更新済みです。
+
+現在、過学習検証として別素材 BBB 1080p（bbb2160p60_segment_0184_0199 1080p 250f） に対する Wave 11 の汎化性能テストを実行中です。完了次第、結果を確認して次の最適化フェーズへ進みます。
+
+BBB 1080p の汎化検証で、高動き向け RX_H264_SKIP_INTRA_INTER=105＋--scenecut 0 が低ビットレート CGI 映像で平坦 Inter MB を誤って Intra 強制し -4.73 dB 低下する現象を特定しました（SKIP_INTRA_INTER=0＋--scenecut 40 に戻すだけで即座に +2.93 dB 回復）。現在、低ビットレート向け P=0 + DIRECT_EXACT=2 + --subme 5 構成の BBB 1080p 計測完了を待っています。
+
+SKIP_INTRA_INTER へ平坦ブロック安全ガード（best_inter_rd > satd_lam * 40）を追加し、現在 Wave 11（1.08s / 10.57x）の残存ボトルネックを特定するため、No-D2H / Inter-only の Oracle 計測を実行中です。完了次第、最大削減対象へ直行します。
+
+Waiting for the Wave 11 per-kernel GPU profile (task-7632) to complete.
+
+Waiting for Wave 12a/12b/12c build and benchmark (task-7658) to complete.
+
+Waiting for the batch-wait / ref-flush sweep (task-7668) to complete.
+
+Waiting for the CPU-side Oracle and wait/CABAC sweep (task-7673) to complete.
+
+Waiting for the VGPR spill check and PLDI 5/7-mode benchmark (task-7682) to complete.
+
+Waiting for the idle_wall_ms diagnostic (task-7687) to complete.
+
+Waiting for the row-wavefront publish stride benchmark (task-7702) to complete.
+
+Waiting for Split Luma/Chroma Row-Wavefront build and benchmark (task-7718) to complete.
+
+Waiting for the Split Luma/Chroma batch tuning sweep (task-7723) to complete.
+
+Waiting for the x264/CABAC thread balance sweep (task-7728) to complete.
+
+Waiting for the BATCH_SIZE=4 + short REF_WAIT_US benchmark (task-7743) to complete.
+
+Waiting for the spin batch wait benchmark (task-7752) to complete.
+
+Waiting for clean PGO+LTO v12 daemon build (task-7757) to complete.
+
+Waiting for x264.exe rebuild and Wave 12 PGO v12 benchmark (task-7762) to complete.
+
+Waiting for the lzcnt CABAC + Split L/C benchmark (task-7771) to complete.
+
+Waiting for clean PGO v12 build and formal 1080p ABBA + Cold Start + 6-pt BD-rate verification (task-7779) to complete.
+
+Waiting for BBB 1080p and vidyo1_720p_300 diagnostic (task-7784) to complete.
